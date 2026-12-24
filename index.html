@@ -80,7 +80,7 @@ function isQuietNow(){const s=data.settings;if(!s.quietEnabled)return false;cons
 function toMins(t){const [h,m]=(t||'00:00').split(':').map(Number);return h*60+m}
 function timeLabel(t){if(!t)return '';const [h,m]=t.split(':').map(Number);return new Date(2000,0,1,h,m).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}
 function render(){
- const jobs=data.jobs;const pending=jobs.filter(j=>j.status==='Looking for Karen');
+ const jobs=data.jobs;const pending=jobs.filter(j=>j.status==='Looking for Karen'&&!j.skipped);
  $('customerBookings').innerHTML=jobs.length?jobs.slice().reverse().map(j=>'<div class="job"><div class="row"><h3>'+esc(j.type)+'</h3>'+statusPill(j.status)+'</div><p>📍 '+esc(j.location)+' · '+esc(j.when)+'</p>'+(j.performer?'<p>Performer: '+esc(j.performer)+'</p>':'')+'</div>').join(''):'<div class="empty"><b>No bookings yet</b>Your orders will appear here.</div>';
  $('totalJobs').textContent=jobs.length;$('acceptedJobs').textContent=jobs.filter(j=>j.status==='Accepted').length;
  const s=data.settings,quiet=isQuietNow();$('onlineToggle').classList.toggle('on',s.online);$('quietToggle').classList.toggle('on',s.quietEnabled);$('onlineBadge').textContent=s.online?'ONLINE':'OFFLINE';$('onlineBadge').className='pill '+(s.online?'green':'');$('radius').value=s.radius;$('radiusValue').textContent=s.radius;$('quietStart').value=s.quietStart;$('quietEnd').value=s.quietEnd;
